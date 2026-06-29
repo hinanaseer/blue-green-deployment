@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: blue-deployment
+  namespace: prod-webapp
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: my-web-app
+      color: blue
+  template:
+    metadata:
+      labels:
+        app: my-web-app
+        color: blue
+    spec:
+      containers:
+      - name: nginx
+        image: nginx:1.21
+        ports:
+        - containerPort: 80
